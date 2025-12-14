@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز الأمن السيبراني وحماية الشبكات - العقبة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%);
+            padding: 20px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 255, 255, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #00ffff;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.3; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #00ffff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #b0b0b0;
+            animation: fadeInUp 1.2s;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #00ffff, #00ff88);
+            color: #0a0e27;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1.4s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 5%;
+            background: #0d1129;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+            color: #00ffff;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #1a1f3a 0%, #0f1428 100%);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 255, 255, 0.2);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #00ffff;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #00ffff;
+        }
+
+        .service-card p {
+            color: #b0b0b0;
+            line-height: 1.6;
+        }
+
+        /* Packages Section */
+        .packages {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .package-card {
+            background: linear-gradient(135deg, #1a1f3a 0%, #0f1428 100%);
+            padding: 50px 40px;
+            border-radius: 20px;
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .package-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #00ffff, #00ff88);
+        }
+
+        .package-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 255, 255, 0.3);
+        }
+
+        .package-name {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #00ffff;
+        }
+
+        .package-price {
+            font-size: 40px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #00ffff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .package-period {
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: right;
+        }
+
+        .package-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b0b0;
+        }
+
+        .package-features li:before {
+            content: "✓ ";
+            color: #00ff88;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .package-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #00ffff, #00ff88);
+            color: #0a0e27;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .package-button:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Why Us Section */
+        .why-us {
+            padding: 100px 5%;
+            background: #0d1129;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .feature-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #00ffff;
+            margin-bottom: 15px;
+        }
+
+        .feature-item h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .feature-item p {
+            color: #b0b0b0;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 50px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .contact-item {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .contact-item h3 {
+            color: #00ffff;
+            margin-bottom: 15px;
+        }
+
+        .contact-item p {
+            color: #b0b0b0;
+        }
+
+        /* Footer */
+        footer {
+            background: #070a1a;
+            padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        footer p {
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🛡️ مركز الأمن السيبراني</div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#services">الخدمات</a></li>
+                <li><a href="#packages">الباقات</a></li>
+                <li><a href="#why-us">لماذا نحن</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>نحن لا نبيع خدمة، نحن نوفر حماية مستقبل شركتك</h1>
+            <p>أول مركز متخصص للأمن السيبراني وحماية الشبكات في مدينة العقبة</p>
+            <a href="#contact" class="cta-button">احصل على استشارة مجانية</a>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2 class="section-title">خدماتنا المتخصصة</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <h3>مراقبة الأنظمة والشبكات</h3>
+                <p>مراقبة مستمرة على مدار الساعة لكشف أي تهديدات أو اختراقات محتملة قبل حدوثها</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🛡️</div>
+                <h3>اختبار الاختراق</h3>
+                <p>فحص شامل لأنظمتك لكشف الثغرات الأمنية ومعالجتها قبل استغلالها من قبل المخترقين</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔐</div>
+                <h3>إدارة الشبكات والحماية</h3>
+                <p>تركيب وإدارة جدران الحماية وأنظمة الأمان المتقدمة لحماية بنيتك التحتية</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📹</div>
+                <h3>أنظمة المراقبة الاحترافية</h3>
+                <p>تركيب وصيانة أنظمة الكاميرات والمراقبة الأمنية بأعلى جودة</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <h3>دعم فني على مدار الساعة</h3>
+                <p>فريق متخصص جاهز للرد على استفساراتك ومعالجة المشاكل الطارئة فوراً عبر الموقع الإلكتروني</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>تقارير أمنية شهرية</h3>
+                <p>تقارير تفصيلية عن حالة أمن شركتك والتهديدات المكتشفة والإجراءات المتخذة</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="packages" id="packages">
+        <h2 class="section-title">الباقات والأسعار</h2>
+        <div class="packages-grid">
+            <div class="package-card">
+                <div class="package-name">الباقة العادية</div>
+                <div class="package-price">350 د.أ</div>
+                <div class="package-period">شهرياً</div>
+                <ul class="package-features">
+                    <li>مراقبة الشبكات وتأمينها</li>
+                    <li>دعم فني طوال اليوم</li>
+                    <li>حماية أساسية من التهديدات</li>
+                    <li>تقارير أمنية شهرية</li>
+                </ul>
+                <div class="package-price" style="font-size: 30px; margin-top: 20px;">4,200 د.أ</div>
+                <div class="package-period">سنوياً (وفر شهرين)</div>
+                <a href="#contact" class="package-button">اشترك الآن</a>
+            </div>
+
+            <div class="package-card">
+                <div class="package-name">الباقة المتقدمة</div>
+                <div class="package-price">600 د.أ</div>
+                <div class="package-period">شهرياً</div>
+                <ul class="package-features">
+                    <li>مراقبة الشبكات طوال اليوم</li>
+                    <li>تحليل التهديدات المتقدم</li>
+                    <li>دعم فوري عند الحوادث</li>
+                    <li>تقرير شهري للثغرات الأمنية</li>
+                    <li>خطة استجابة للحوادث</li>
+                </ul>
+                <div class="package-price" style="font-size: 30px; margin-top: 20px;">6,000 د.أ</div>
+                <div class="package-period">سنوياً (وفر شهرين)</div>
+                <a href="#contact" class="package-button">اشترك الآن</a>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 40px; color: #888;">يمكن إضافة خدمات أمنية إضافية حسب الطلب</p>
+    </section>
+
+    <section class="why-us" id="why-us">
+        <h2 class="section-title">لماذا نحن الخيار الأفضل؟</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-number">01</div>
+                <h3>أول مركز متخصص</h3>
+                <p>أول مركز أمن سيبراني متخصص بالكامل في مدينة العقبة</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-number">02</div>
+                <h3>تقنية متطورة</h3>
+                <p>بنية تقنية متطورة ومعايير عالية في الحماية والأمان</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-number">03</div>
+                <h3>فريق عالمي</h3>
+                <p>فريق عمل موزع على تيمات عالمية متخصصة</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-number">04</div>
+                <h3>دعم 24/7</h3>
+                <p>دعم فني مباشر على مدار الساعة طوال أيام الأسبوع</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-number">05</div>
+                <h3>أسعار تنافسية</h3>
+                <p>اشتراكات شهرية وسنوية بأسعار تنافسية ومرنة</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-number">06</div>
+                <h3>خدمات شاملة</h3>
+                <p>تشمل حماية البيانات، اختبارات اختراق، شبكات، كاميرات، وتدريب</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="section-title">تواصل معنا</h2>
+        <div class="contact-content">
+            <p style="font-size: 18px; margin-bottom: 30px; color: #b0b0b0;">
+                نحن جاهزون لحماية مستقبل شركتك الرقمي. تواصل معنا اليوم للحصول على استشارة مجانية
+            </p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📍 الموقع</h3>
+                    <p>مدينة العقبة<br>منطقة حيوية قريبة من الشركات التجارية والسياحية</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📧 البريد الإلكتروني</h3>
+                    <p>himour.mk@gmail.com<br>joud@gmail.com</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📱 الهاتف</h3>
+                    <p>+962 771003110<br>متاح 24/7</p>
+                </div>
+            </div>
+            <div style="margin-top: 50px;">
+                <a href="#" class="cta-button" style="margin: 0 10px;">احجز استشارة</a>
+                <a href="#packages" class="cta-button" style="margin: 0 10px;">اطلع على الباقات</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 مركز الأمن السيبراني وحماية الشبكات - العقبة | جميع الحقوق محفوظة</p>
+        <p style="margin-top: 10px;">من إعداد: جود عمر محمود سليمان | مالك محمد حيمور</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header background on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(26, 31, 58, 0.95)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%)';
+            }
+        });
+    </script>
+</body>
+</html>
